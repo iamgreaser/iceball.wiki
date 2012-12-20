@@ -15,7 +15,7 @@ To run Iceball, get to the directory you extracted it to using `cd`, then run `i
 On Windows, you can run Iceball by using the connect-*.bat file, after setting your username in `clsave/pub/user.json`.
 
 # Controls
-These may change and be outdated, so check the full read-me before asking questions about them! The controls can also be changed in the controls config file.
+These may change and be outdated, so check the [full read-me](https://github.com/iamgreaser/buldthensnip/blob/master/docs/READ_THIS_FIRST.txt) before asking questions about them! The controls can also be changed in the controls config file.
 
 W A S D = move/strafe
 space = jump
