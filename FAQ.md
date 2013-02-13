@@ -10,6 +10,9 @@ That would be [illegal](http://en.wikipedia.org/wiki/Copyright).
 ### Can you add an SMG?
 We can, but we won't. There's nothing stopping someone making a mod that adds one though.
 
+### Can you add X?
+Feel free to add a feature request to our [issue tracker](https://github.com/iamgreaser/buldthensnip/issues), but don't be upset if we close it. If you do add it, please first check that it doesn't already exist (look in closed issues too), and write it up clearly.
+
 ### X is "broken" (read: not how I want it) - fix it!
 No.
 
