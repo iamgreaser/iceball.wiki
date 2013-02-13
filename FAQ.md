@@ -1,17 +1,17 @@
 Before asking stuff, check if it's already here.
 
-# I don't like the sounds/graphics/models
+### I don't like the sounds/graphics/models
 Not a question, but it's said often enough to go here.
 Feel free to make new ones and submit them to us.
 
-# Why don't you use the sounds/graphics/models from Ace of Spades?
+### Why don't you use the sounds/graphics/models from Ace of Spades?
 That would be [illegal](http://en.wikipedia.org/wiki/Copyright).
 
-# Can you add an SMG?
+### Can you add an SMG?
 We can, but we won't. There's nothing stopping someone making a mod that adds one though.
 
-# X is "broken" (read: not how I want it) - fix it!
+### X is "broken" (read: not how I want it) - fix it!
 No.
 
-# X is broken, and here's how...
+### X is broken, and here's how...
 Thank you for the bug report - please add it to our [issue tracker](https://github.com/iamgreaser/buldthensnip/issues) so we can deal with it efficiently. :)
