@@ -15,3 +15,6 @@ No.
 
 ### X is broken, and here's how...
 Thank you for the bug report - please add it to our [issue tracker](https://github.com/iamgreaser/buldthensnip/issues) so we can deal with it efficiently. :)
+
+### Why is the game crashing when I try to connect?
+Check stdout.txt and stderr.txt. It's likely that you have not edited your config file (`clsave/pub/user.json`), and if that's the case, the server will kick you. If you read the config file, you should be able to see the problem.
