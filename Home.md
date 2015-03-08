@@ -11,7 +11,7 @@ This is an important point though. Certain people often accuse us of being lazy 
 Iceball is all about modding, so even if we don't think a particular feature is a high priority, or we don't think something should be in the base game, there's no reason you can't write it and play it on your own server or share it with others.
 
 ## Where can i get it?
-To play Iceball you can either grab the source code from the git repository and build it yourself, following instructions from *todo add link to build instructions*. Alternatively, you can grab a pre-built version of the latest version from the links below (_As of now only windows has a pre-built version available_).
+To play Iceball you can either grab the source code from the git repository and build it yourself, following instructions [at the wiki](https://github.com/iamgreaser/iceball/wiki/Building). Alternatively, you can grab a pre-built version of the latest version from the links below (_As of now only windows has a pre-built version available_).
 
 :arrow_down: [Windows](http://iceball.sexy/build/iceball-master.zip)
 
