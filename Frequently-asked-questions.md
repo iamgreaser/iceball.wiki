@@ -1,4 +1,4 @@
-Before asking stuff, check if it's already here.
+Before asking stuff, check if it's already 
 
 ### I don't like the sounds/graphics/models
 Although not a question, it's said often enough to go here. If you're not satisfied with how some things in Iceball are, feel free to make new versions of them and submit them to us.
