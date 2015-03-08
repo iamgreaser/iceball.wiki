@@ -1,0 +1,1 @@
+All contributions to Iceball are welcome! This section will provide some information how you can best help the Iceball project and some guidelines for contributing.
