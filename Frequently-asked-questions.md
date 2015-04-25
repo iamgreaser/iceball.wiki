@@ -7,7 +7,7 @@ Although not a question, it's said often enough to go here. If you're not satisf
 That would be [illegal](http://en.wikipedia.org/wiki/Copyright).
 
 ### Can you add an SMG?
-We can, but we won't. There's nothing stopping someone making a mod that adds one though.
+There is already an official mod that adds an SMG. It's located at `pkg/br/smg/`.
 
 ### Can you add X?
 Feel free to add a feature request to our [issue tracker](https://github.com/iamgreaser/buldthensnip/issues), but don't be upset if we close it. If you do add it, please first check that it doesn't already exist (look in closed issues too), and write it up clearly.
