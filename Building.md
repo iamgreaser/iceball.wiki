@@ -1,60 +1,68 @@
-BUILDING REQUIREMENTS:
-- a C compiler that isn't crap (read: not MSVC++)
-  - specifically, GCC
-  - MinGW is a port of GCC for Windows: http://mingw.org/
-  - Clang works fine for FreeBSD users
-  - OS X users: clang is highly recommended
-  - if you use something else we might consider compatibility with it
-  - learn_more has managed to get this to build with MSVC++ so uh, that could work too.
-- SDL 1.2 (not 2.0) - http://libsdl.org/
-  - Considering adding SDL 2 support. VideoCore *may* be better than GMA 3150, who knows.
-- Lua 5.1 (not 5.2) - http://lua.org/
-  - May support 5.2, but will have to break bw/fw compat in order to do that.
-- zlib - http://zlib.net/
-- sackit - https://github.com/iamgreaser/sackit/
-  - you should copy libsackit.a and sackit.h to xlibinc.
-- ENet 1.3 - http://enet.bespin.org/
-- GNU make
-  - if someone has BSD make, please tell us :)
+Iceball can be built for Windows (MinGW or MSVC), Linux and OSX. There are two ways you can build Iceball. The first is by using the Makefiles in the root directory, which support all platforms (**note:** not all toolchains), though they may be a bit outdated. The second and most up to date build method is by using [CMake](https://cmake.org/).
 
-On Windows, read Makefile.mingw for some instructions.
-On other OSes, some files for sackit and ENet need to be in xlibinc.
+## Prerequisites
+To build Iceball you also need to get the dependencies installed on your system. Most dependencies can be downloaded from your package manager but some are a bit exotic and require you to build them yourself. These are the dependencies used by Iceball:
+* SDL 2 – *Window management, input, sound, etc.*
+* Lua 5.1 – *Game scripting*
+* zlib 1.2 – *Compression*
+* ENet 1.3 – *Networking*
+* sackit – *Playing .it files*
 
-OS X readme:
-- install Homebrew and XCode Command-Line Tools
-- brew install lua, enet, SDL, glew
-- compile sackit from git and copy .a and .so files to /usr/local/lib and sackit.h to /usr/local/include
-- make -f Makefile.osx-clang (recommended, Makefile.osx uses GCC)
-- to package into a .app, use ./package-osx.sh (brew install dylibbundler first)
+Out of these, only `sackit` should require manual building. Here are a few examples of installing the common libraries using various package managers. You should be able to figure out the correct setup for your own platform:
+```sh
+# Ubuntu et. al
+$ apt-get install lua5.1 libenet-dev libsdl2-dev
 
-MSVC readme (wip):
-- create a folder 'winlibs' in the iceball dir
-  dump all dll's + lib's in this folder (opengl,lua,zlib, sdl, glew)
-  dump all includes in submaps (glew in glew submap, and so on)
-  /iceball/
-    /winlibs/
-	  /glew/
-	  /lua/
-	  /SDL/
-	  /zlib/
-	  glew32.lib
-	  glew32.dll
-	  lua5.1.lib
-	  lua5.1.dll
-	  and so on..
+# OS X
+$ brew install lua, enet, SDL
+```
 
-- right mouse on project -> properties.
-  Working directory (without quotes): '$(SolutionDir)/../'
-  Command Arguments (without quotes):
-	'-c iceballga.me 20737'  (connect to srv) (Note, relevant address is dead)
-	'-s 0 pkg/base' (make local srv)
-- edit clsave/pub/user.json
-- now run it from vs.net debugger :)
+### Sackit
+Building [sackit](https://github.com/fkaa/sackit/tree/sackit-cmake) can be done using both Makefiles and CMake as well, though it is recommended that you use cmake for installation. Short and simple, just do
+```sh
+$ cd sackit
 
-for the git starters:
-- git update-index --assume-unchanged clsave\pub\user.json
+# create out-of-tree build at build/
+$ cmake . -Bbuild
 
-and to get updates from the main repo:
-- git remote add upstream git://github.com/iamgreaser/iceball.git
-- git pull --rebase upstream master
-- git push origin master
+# compile and install
+$ cmake --build build/ --target INSTALL
+```
+
+### Sourceball
+Windows is a bit of an oddball in that it's *extremely* frustrating to do all of the above. Getting the correct versions, compiling with the right flags and then putting it in the right place can make you want to rip out your hair. For that reason there is a [repository called *sourceball*](https://github.com/fkaa/sourceball) set up for building all of the dependencies in one go (including sackit).
+
+Full instructions on building the dependencies through sourceball is available on its project page.
+
+After you have built everything, you can simply copy the `dist/` folder that was created into the *root* directory of iceball. Now you're ready to continue to the **CMake** section!
+
+**NOTE:** This is only for working with CMake + Windows (which you should be doing anyway :shipit:)
+
+**NOTE:** You are free to get the dependencies your own way, but you have been warned.
+
+## CMake
+This will be the most up to date method of building Iceball. Assuming you've set up the dependencies correctly, building should be as simple as this:
+```sh
+# create out-of-tree build
+$ mkdir build && cd build
+
+# configure (note that only MinGW and MSVC are supported on windows)
+$ cmake .. -G <generator>
+
+# compile & link
+$ cmake --build .
+```
+
+
+## Makefiles
+This is the "old" way of building, and can be a bit cumbersome to use. It is expected that all dependencies are in your path when you use these and it's not uncommon to have a outdated Makefile due to them being manually maintained. To build with Makefiles, simply execute the following in your shell:
+```sh
+$ make
+# The default Makefile is for linux
+
+$ make -f Makefile.mingw
+# MinGW is the only supported toolchain for windows here
+
+$ make -f Makefile.osx
+# OSX has its own as well to handle a few discrepancies
+```
