@@ -14,7 +14,7 @@ Out of these, only `sackit` should require manual building. Here are a few examp
 $ apt-get install lua5.1 libenet-dev libsdl2-dev
 
 # OS X
-$ brew install lua, enet, SDL
+$ brew install lua, enet, SDL2
 ```
 
 ### Sackit
@@ -43,26 +43,23 @@ After you have built everything, you can simply copy the `dist/` folder that was
 ## CMake
 This will be the most up to date method of building Iceball. Assuming you've set up the dependencies correctly, building should be as simple as this:
 ```sh
-# create out-of-tree build
-$ mkdir build && cd build
+# configure (note that only MinGW and MSVC are supported on windows) in
+# out-of-tree build (build/)
+$ cmake -G <generator> . -Bbuild/
 
-# configure (note that only MinGW and MSVC are supported on windows)
-$ cmake .. -G <generator>
-
-# compile & link
-$ cmake --build .
+# compile
+$ cmake --build build/
 ```
-
 
 ## Makefiles
 This is the "old" way of building, and can be a bit cumbersome to use. It is expected that all dependencies are in your path when you use these and it's not uncommon to have a outdated Makefile due to them being manually maintained. To build with Makefiles, simply execute the following in your shell:
 ```sh
-$ make
 # The default Makefile is for linux
+$ make
 
-$ make -f Makefile.mingw
 # MinGW is the only supported toolchain for windows here
+$ make -f Makefile.mingw
 
-$ make -f Makefile.osx
 # OSX has its own as well to handle a few discrepancies
+$ make -f Makefile.osx
 ```

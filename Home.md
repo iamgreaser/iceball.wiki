@@ -6,8 +6,6 @@ However, we're not aiming at anything in particular with the base game. It has m
 
 Everyone has different preferences when it comes to what they would like from an AoS-inspired game, so we're giving server owners the power to decide what they want. Isn't choice a great thing? :D
 
-This is an important point though. Certain people often accuse us of being lazy or condescending when we suggest people "do it themselves", but these people don't seem to understand the intention behind those words. We're saying "we don't feel that this is that important right now", or "we don't feel strong enough about implementing this, but there's nothing stopping someone else from doing it". We don't want to say "no, that's not getting added" just because there are other things that we're busy working on, because the whole point of Iceball is that anyone can do whatever they want with it.
-
 Iceball is all about modding, so even if we don't think a particular feature is a high priority, or we don't think something should be in the base game, there's no reason you can't write it and play it on your own server or share it with others.
 
 ## Where can i get it?
