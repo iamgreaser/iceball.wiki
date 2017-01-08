@@ -26,7 +26,7 @@ $ cd sackit
 $ cmake . -Bbuild
 
 # compile and install
-$ cmake --build build/ --target INSTALL
+$ cmake --build build/ --target install
 ```
 
 ### Sourceball
